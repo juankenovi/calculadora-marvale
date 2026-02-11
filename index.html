@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calculator</title>
+    <script>
+        async function calculate() {
+            const input = document.getElementById('input').value;
+            const response = await fetch('https://script.google.com/macros/s/AKfycbxgmbh-uhbQ0PV7CZNVCS2mF_YTVz5GFS7I-WLf5l8Rz-Gj23f-tUT0Z_zV3z7_ydCE6Q/exec', {
+                method: 'POST',
+                body: JSON.stringify({ input }),
+                headers: { 'Content-Type': 'application/json' }
+            });
+            const result = await response.json();
+            document.getElementById('result').innerText = result;
+        }
+    </script>
+</head>
+<body>
+    <h1>Calculator</h1>
+    <input type='text' id='input' />
+    <button onclick='calculate()'>Calculate</button>
+    <p id='result'></p>
+</body>
+</html>
